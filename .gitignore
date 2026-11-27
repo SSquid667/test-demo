@@ -1,0 +1,28 @@
+# Java
+target/
+*.class
+*.jar
+*.log
+logs/
+uploads/
+
+# Node
+node_modules/
+dist/
+.umi/
+.umi-production/
+
+# 环境变量和真实密钥
+.env
+.env.local
+.env.production
+*.pem
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# 系统文件
+.DS_Store
+Thumbs.db

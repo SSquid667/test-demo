@@ -1,0 +1,15 @@
+# 本地开发环境：直接连本机 MySQL，账号密码给了默认值，开箱即跑
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/${MYSQL_DATABASE:yupi}?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf8&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${MYSQL_USERNAME:root}
+    password: ${MYSQL_PASSWORD:123456}
+
+app:
+  cors:
+    # 本地前端 dev server 的地址，多个用逗号分隔；生产同源部署时留空即可
+    allowed-origins: http://localhost:8000,http://127.0.0.1:8000
+  upload:
+    # 头像保存目录，相对路径基于启动时的工作目录
+    avatar-dir: ${AVATAR_DIR:./uploads/avatar}
