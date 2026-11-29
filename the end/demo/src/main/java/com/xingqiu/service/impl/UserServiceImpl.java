@@ -2,7 +2,6 @@ package com.xingqiu.service.impl;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
-import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.xingqiu.pojo.domain.Exception.BusinessException;
@@ -16,6 +15,7 @@ import com.xingqiu.service.UserService;
 import com.xingqiu.mapper.UserMapper;
 import com.xingqiu.utils.PasswordUtils;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Value;
@@ -468,7 +468,11 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
     @Override
     public User getLoginUser(HttpServletRequest request) {
         // 1. 从 session 拿到登录用户 id
-        Object loginState = request.getSession(false).getAttribute(USER_LOGIN_STATE);
+        HttpSession session = request.getSession(false);
+        if(session == null) {
+            throw new BusinessException(NOT_LOGIN_ERROR,"未登录，请先登录");
+        }
+        Object loginState = session.getAttribute(USER_LOGIN_STATE);
         if (!(loginState instanceof Long userId)) {
             throw new BusinessException(NOT_LOGIN_ERROR, "未登录，请先登录");
         }

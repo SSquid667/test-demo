@@ -2,7 +2,10 @@ import { currentUser as queryCurrentUser } from '@/services/ant-design-pro/api';
 import type { RequestConfig, RunTimeLayoutConfig } from '@umijs/max';
 import { history } from '@umijs/max';
 import { errorConfig } from './requestErrorConfig';
-
+import {
+  AvatarDropdown,
+  AvatarName,
+} from '@/components/Guide/RightContent/AvatarDropdown';
 export async function getInitialState(): Promise<{
   currentUser?: API.CurrentUser;
   fetchUserInfo?: () => Promise<API.CurrentUser | undefined>;
@@ -37,6 +40,15 @@ export const layout: RunTimeLayoutConfig = ({ initialState }) => {
   return {
     menu: {
       locale: false,
+    },
+     avatarProps: {
+      src: initialState?.currentUser?.avatarUrl,
+      title: <AvatarName/>,
+      render: (_, avatarChildren) => (
+        <AvatarDropdown menu>
+          {avatarChildren}
+        </AvatarDropdown>
+      ),
     },
 
     onPageChange: () => {

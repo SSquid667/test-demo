@@ -16,6 +16,7 @@
     "@umijs/max": "^4.7.41",
     "antd": "^5.4.0",
     "antd-style": "^4.1.0",
+    "classnames": "^2.5.1",
     "dayjs": "^1.11.23"
   },
   "devDependencies": {

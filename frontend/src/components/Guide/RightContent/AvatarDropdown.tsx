@@ -10,7 +10,7 @@ import { createStyles } from 'antd-style';
 import React from 'react';
 import { flushSync } from 'react-dom';
 import { outLogin } from '@/services/ant-design-pro/api';
-import HeaderDropdown from '../HeaderDropdown';
+import HeaderDropdown from '@/components/HeaderDropdown';
 
 export type GlobalHeaderRightProps = {
   menu?: boolean;
