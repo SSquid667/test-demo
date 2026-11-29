@@ -65,9 +65,8 @@ const Login: React.FC = () => {
       <div style={{ flex: '1', padding: '32px 0' }}>
         <LoginForm
           contentStyle={{ minWidth: 280, maxWidth: '75vw' }}
-          logo={<img alt="logo" src="/logo.svg" />}
           title={defaultSettings.title}
-          subTitle="用户中心"
+          subTitle="    "
           onFinish={async (values) => {
             await handleSubmit(values as API.LoginParams);
           }}

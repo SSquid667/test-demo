@@ -45,7 +45,7 @@ export const layout: RunTimeLayoutConfig = ({ initialState }) => {
       src: initialState?.currentUser?.avatarUrl,
       title: <AvatarName/>,
       render: (_, avatarChildren) => (
-        <AvatarDropdown menu>
+        <AvatarDropdown>
           {avatarChildren}
         </AvatarDropdown>
       ),
