@@ -35,6 +35,16 @@ export default defineConfig({
     component: './Admin/UserManage',
     access: 'canAdmin',
   },
+  {
+    name: '个人中心',
+    path: '/account/center',
+    component: './account/center',
+  },
+  {
+    name: '个人设置',
+    path: '/account/settings',
+    component: './account/settings',
+  }
   ],
   npmClient: 'pnpm',
   proxy:{
