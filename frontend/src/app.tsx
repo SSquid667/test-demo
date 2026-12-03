@@ -41,25 +41,32 @@ export const layout: RunTimeLayoutConfig = ({ initialState }) => {
     menu: {
       locale: false,
     },
+    collapsedButtonRender: false,
      avatarProps: {
       src: initialState?.currentUser?.avatarUrl,
       title: <AvatarName/>,
       render: (_, avatarChildren) => (
-        <AvatarDropdown>
+        <AvatarDropdown menu>
           {avatarChildren}
         </AvatarDropdown>
       ),
+      
     },
 
     onPageChange: () => {
-      const { location } = history;
+      const { location } = history;//location为当前路由信息，包含pathname、search等属性，
+    //   {
+    // pathname: '/admin/user',
+    // search: '?current=2',
+    // hash: '',
+    //   }
       const publicPaths = ['/user/login', '/user/register'];
 
       if (!initialState?.currentUser && !publicPaths.includes(location.pathname)) {
         history.push({
           pathname: '/user/login',
-          search: new URLSearchParams({
-            redirect: location.pathname + location.search,
+          search: new URLSearchParams({//redirect参数用于在登录后跳转回原页面
+            redirect: location.pathname + location.search,//拼接当前路由的pathname和search参数，形成完整的URL路径
           }).toString(),
         });
       }
